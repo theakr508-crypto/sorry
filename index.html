@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Please Forgive Me? 🥺</title>
+    <style>
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden; /* Prevents scrollbars when the button runs away */
+        }
+        .card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            max-width: 450px;
+            z-index: 10;
+        }
+        h1 {
+            color: #ff4757;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+        p {
+            color: #57606f;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .gif-container img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .yes-btn {
+            background-color: #2ed573;
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 213, 115, 0.4);
+        }
+        .yes-btn:hover {
+            transform: scale(1.05);
+        }
+        .no-btn {
+            background-color: #ff4757;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            /* Transition makes the running away look smoother */
+            transition: left 0.3s ease, top 0.3s ease; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="main-card">
+    <h1>I'm an Idiot.</h1>
+    
+    <div class="gif-container">
+        <img src="https://media.giphy.com/media/qUIm5wu6LAAEQ/giphy.gif" alt="Pleading dog GIF">
+    </div>
+
+    <p>Hey <strong>[preet]</strong>,</p>
+    <p>I know my actions hurt you, and I am kicking myself for it. I never want to be the reason you lose your smile. You are the best thing that ever happened to me, and I promise to do better. I am so incredibly sorry.</p>
+    <p>Do you forgive me?</p>
+    
+    <div class="button-container">
+        <button class="yes-btn" onclick="sayYes()">Yes, I forgive you</button>
+        <button class="no-btn" id="no-btn">No, I'm still mad</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('no-btn');
+    const card = document.getElementById('main-card');
+
+    // Make the "No" button run away on hover
+    noBtn.addEventListener('mouseover', () => {
+        // Change button to absolute positioning so it can fly around the screen
+        noBtn.style.position = 'absolute';
+        
+        // Calculate random coordinates within the browser window
+        const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+        const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+        
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    });
+
+    // What happens when she finally clicks "Yes"
+    function sayYes() {
+        card.innerHTML = `
+            <h1 style="color: #2ed573;">Thank you! ❤️</h1>
+            <img src="https://media.giphy.com/media/V80llXf734WzK/giphy.gif" alt="Happy hug GIF" style="max-width: 100%; border-radius: 15px; margin: 20px 0;">
+            <p style="font-size: 1.2em; color: #2f3542;">I love you so much! Let me take you out to make it up to you.</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
